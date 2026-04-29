@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Care Service | Restauração de Artigos de Couro de Luxo</title>
+  <meta name="description" content="Restauração, reparo e conservação de bolsas, malas e acessórios de couro de luxo, com atendimento personalizado e acabamento premium." />
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --text: #1d1b18;
+      --muted: #6f675d;
+      --accent: #a57c52;
+      --accent-dark: #7e5e3d;
+      --card: #ffffff;
+      --line: #e7dfd3;
+      --shadow: 0 18px 45px rgba(29, 27, 24, 0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #f8f3ec;
+      font-weight: 600;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(18,16,14,0.82), rgba(47,36,27,0.76)),
+        radial-gradient(circle at top right, rgba(165,124,82,0.28), transparent 35%),
+        linear-gradient(120deg, #2b231d, #514338 55%, #6a594a);
+      color: #fff;
+      padding-bottom: 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      padding: 56px 0 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #dcc4a7;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.05;
+      font-weight: 600;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 1.06rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 660px;
+    }
+
+    .hero-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-list li {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(165,124,82,0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.96);
+      color: var(--text);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 18px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #453c35;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #d9cfc2;
+      background: #fff;
+      font: inherit;
+      color: var(--text);
+    }
+
+    textarea { min-height: 108px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(165,124,82,0.14);
+    }
+
+    .small {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .submit {
+      width: 100%;
+      border: 0;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .section-head .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-head h3 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(29, 27, 24, 0.04);
+    }
+
+    .card .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(165,124,82,0.12);
+      color: var(--accent-dark);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature-list strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+
+    .feature-list span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-band {
+      background: linear-gradient(135deg, #2b231d, #574638);
+      color: #fff;
+      border-radius: 30px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-band h3 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.12;
+      font-weight: 600;
+    }
+
+    .cta-band p {
+      margin: 0;
+      color: rgba(255,255,255,0.84);
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.68);
+    }
+
+    #successMessage {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(42, 110, 57, 0.1);
+      color: #1f5a2f;
+      font-size: 0.92rem;
+      border: 1px solid rgba(42, 110, 57, 0.18);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .grid-2, .cta-band {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid { padding-top: 40px; }
+      .cta-band { padding: 28px; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 56px 0; }
+      .panel { padding: 20px; }
+      .hero-list li { width: 100%; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <div class="container">
+        <div class="brand">Luxury Care Service</div>
+      </div>
+    </div>
+
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Ateliê de reparo e restauração</span>
+        <h1>Seu artigo de luxo merece cuidado à altura.</h1>
+        <p>
+          Restauramos e revitalizamos <strong>bolsas, malas e acessórios de couro de alto padrão</strong>
+          com acabamento premium, discrição e atendimento personalizado.
+        </p>
+        <p>
+          Preserve a elegância, a história e o valor das suas peças com um serviço pensado para quem
+          reconhece a importância do luxo em cada detalhe.
+        </p>
+
+        <ul class="hero-list">
+          <li>Restauração especializada</li>
+          <li>Revitalização do couro</li>
+          <li>Troca de ferragens</li>
+          <li>Atendimento personalizado</li>
+        </ul>
+
+        <div class="actions">
+          <a href="#formulario" class="btn btn-primary">Solicite uma avaliação personalizada</a>
+          <a href="#servicos" class="btn btn-secondary">Conheça os serviços</a>
+        </div>
+      </div>
+
+      <aside class="panel" id="formulario">
+        <h2>Solicite uma avaliação personalizada</h2>
+        <p>Preencha os dados abaixo para receber contato sobre o cuidado ideal para sua peça.</p>
+
+        <!-- Para captação real de leads, substitua wadyamin26@hotmail.com pelo seu e-mail antes de publicar. -->
+        <form id="leadForm" action="https://formsubmit.co/wadyamin26@hotmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Novo lead - Luxury Care Service" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="thank-you" />
+
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="Nome" type="text" placeholder="Seu nome completo" required />
+          </div>
+
+          <div>
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input id="telefone" name="Telefone" type="tel" placeholder="(11) 99999-9999" required />
+          </div>
+
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="Email" type="email" placeholder="seuemail@exemplo.com" required />
+          </div>
+
+          <div>
+            <label for="item">Tipo de item</label>
+            <select id="item" name="Tipo de item" required>
+              <option value="" selected disabled>Selecione uma opção</option>
+              <option>Bolsa</option>
+              <option>Mala</option>
+              <option>Acessório de couro</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="descricao">Descreva o serviço desejado</label>
+            <textarea id="descricao" name="Descrição do serviço" placeholder="Ex.: revitalização do couro, troca de ferragens, limpeza especializada..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit">Quero receber minha avaliação</button>
+          <div class="small">Ao enviar, você autoriza o contato para avaliação do item informado.</div>
+          <div id="successMessage">Formulário de demonstração enviado. Antes de publicar, substitua o e-mail do formulário pelo seu e-mail real para capturar os leads.</div>
+        </form>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Proposta de valor</span>
+          <h3>Excelência técnica para preservar peças que carregam valor, memória e identidade.</h3>
+          <p>
+            O Luxury Care Service foi pensado para consumidores exigentes, que valorizam qualidade,
+            discrição e acabamento superior no cuidado com seus artigos de couro de luxo.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="num">01</div>
+            <h4>Especialização</h4>
+            <p>Foco em bolsas, malas e acessórios de couro de alto padrão, com olhar técnico e criterioso.</p>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h4>Acabamento premium</h4>
+            <p>Serviços orientados à revitalização estética e funcional, respeitando as características originais da peça.</p>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h4>Atendimento personalizado</h4>
+            <p>Experiência mais próxima, consultiva e alinhada às expectativas do consumidor do segmento de luxo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicos" style="padding-top:0;">
+      <div class="container grid-2">
+        <div>
+          <div class="section-head">
+            <span class="kicker">Serviços</span>
+            <h3>O que cuidamos com atenção artesanal.</h3>
+            <p>
+              Cada peça recebe avaliação individual, respeitando materialidade, uso, estrutura e necessidade de intervenção.
+            </p>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <strong>Restauração de couro</strong>
+            <span>Correção estética, revitalização e tratamento especializado para devolver elegância e presença à peça.</span>
+          </li>
+          <li>
+            <strong>Reparos estruturais</strong>
+            <span>Ajustes em alças, costuras, acabamentos e pontos de desgaste com atenção à integridade do item.</span>
+          </li>
+          <li>
+            <strong>Troca de ferragens</strong>
+            <span>Substituição e ajuste de metais e componentes para recuperar funcionalidade e refinamento visual.</span>
+          </li>
+          <li>
+            <strong>Limpeza e conservação preventiva</strong>
+            <span>Cuidados periódicos para aumentar durabilidade e preservar o valor percebido dos artigos de luxo.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h3>Receba uma avaliação personalizada para sua peça.</h3>
+            <p>
+              Informe os dados do item e entraremos em contato com uma proposta inicial de cuidado, alinhada ao perfil do serviço desejado.
+            </p>
+          </div>
+          <div>
+            <a href="#formulario" class="btn btn-primary" style="width:100%;">Preencher formulário agora</a>
+            <div class="disclaimer">Ideal para validação de interesse, captação de leads e teste do MVP junto ao público-alvo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Luxury Care Service — Landing page desenvolvida para validação de MVP.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('leadForm');
+    const msg = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+      const action = form.getAttribute('action');
+      if (action.includes('wadyamin26@hotmail.com')) {
+        event.preventDefault();
+        msg.style.display = 'block';
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  </script>
+</body>
+</html>
